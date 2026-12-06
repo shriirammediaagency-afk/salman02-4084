@@ -16,21 +16,94 @@
                 extend: {
                     fontFamily: {
                         sans: ['Inter', 'sans-serif'],
+                    },
+                    keyframes: {
+                        pulseRing: {
+                            '0%, 100%': { transform: 'scale(1)', opacity: '0.85' },
+                            '50%': { transform: 'scale(1.45)', opacity: '0.25' },
+                        },
+                        floatSoft: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-3px)' },
+                        }
+                    },
+                    animation: {
+                        pulseRing: 'pulseRing 1.8s ease-in-out infinite',
+                        floatSoft: 'floatSoft 3.2s ease-in-out infinite',
                     }
                 }
             }
         }
     </script>
+   <!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1960776234900598');
+fbq('track', 'PageView');
+</script>
+<noscript><img height="1" width="1" style="display:none"
+src="https://www.facebook.com/tr?id=1960776234900598&ev=PageView&noscript=1"
+/></noscript>
+<!-- End Meta Pixel Code -->
+    <style>
+        .cta-btn {
+            position: relative;
+            overflow: hidden;
+        }
+        .cta-btn::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 65%;
+            height: 100%;
+            background: linear-gradient(
+                120deg,
+                transparent,
+                rgba(255, 255, 255, 0.28),
+                transparent
+            );
+            transition: left 0.65s ease;
+        }
+        .cta-btn:hover::after {
+            left: 140%;
+        }
+        .stat-card, .feature-card {
+            transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background-color 0.22s ease;
+        }
+        .stat-card:hover {
+            transform: translateY(-2px);
+            border-color: #cbd5e1;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.08);
+            background-color: #ffffff;
+        }
+        .feature-card:hover {
+            transform: translateX(3px);
+            border-color: #dbeafe;
+            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+            background-color: #ffffff;
+        }
+    </style>
 </head>
-<body class="bg-[#f8fafc] min-h-screen flex items-center justify-center py-4 px-3 sm:py-8 sm:px-4 font-sans antialiased text-[#0f172a]">
+<body class="bg-gradient-to-b from-[#f1f5f9] via-[#f8fafc] to-[#eef2ff]/60 min-h-screen flex items-center justify-center py-4 px-3 sm:py-8 sm:px-4 font-sans antialiased text-[#0f172a] selection:bg-[#2563eb] selection:text-white">
 
     <!-- Main Centered White Card Container -->
-    <main class="w-full max-w-[460px] bg-white rounded-[24px] shadow-[0_4px_24px_rgba(15,23,42,0.05)] border border-[#f1f5f9] px-5 py-7 sm:px-7 sm:py-8">
+    <main class="w-full max-w-[460px] bg-white rounded-[24px] shadow-[0_10px_34px_rgba(15,23,42,0.07)] border border-[#e2e8f0]/80 px-5 py-7 sm:px-7 sm:py-8 backdrop-blur-sm">
 
         <!-- 1. Top Live Status Pill -->
         <div class="flex justify-center">
-            <div class="inline-flex items-center gap-2 bg-[#e6f7ed] rounded-full px-4 py-1.5">
-                <span class="w-2.5 h-2.5 rounded-full bg-[#16a34a] inline-block shrink-0"></span>
+            <div class="inline-flex items-center gap-2 bg-[#e6f7ed] border border-[#bbf7d0] rounded-full px-4 py-1.5 shadow-[0_2px_8px_rgba(22,163,74,0.12)]">
+                <span class="relative flex w-2.5 h-2.5 shrink-0">
+                    <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#16a34a] opacity-60"></span>
+                    <span class="relative inline-flex rounded-full w-2.5 h-2.5 bg-[#16a34a]"></span>
+                </span>
                 <span class="text-[#15803d] font-bold text-[13px] sm:text-[13.5px] tracking-[-0.01em] leading-none">
                     5,947 Traders Online Now
                 </span>
@@ -39,15 +112,15 @@
 
         <!-- 2. Profile Avatar -->
         <div class="mt-5 flex justify-center">
-            <div class="relative w-[116px] h-[116px] rounded-full p-[3px] bg-[#2563eb] shadow-[0_4px_16px_rgba(37,99,235,0.28)]">
-                <div class="w-full h-full rounded-full bg-white p-[2.5px] overflow-hidden">
+            <div class="relative w-[116px] h-[116px] rounded-full p-[3px] bg-gradient-to-tr from-[#1d4ed8] via-[#2563eb] to-[#3b82f6] shadow-[0_8px_22px_rgba(37,99,235,0.32)] animate-floatSoft">
+                <div class="w-full h-full rounded-full bg-white p-[2.5px] overflow-hidden ring-1 ring-blue-100">
                     <!-- Replace the src URL below with your own profile image URL -->
                     <img 
                         id="profile-avatar"
                         src="salmaan.jpeg"
                         onerror="this.onerror=null;this.src='https://placehold.co/240x240/e2e8f0/1e293b?text=SM';"
                         alt="Salman Memon"
-                        class="w-full h-full object-cover rounded-full bg-[#e2e8f0]"
+                        class="w-full h-full object-cover rounded-full bg-[#e2e8f0] transition-transform duration-300 hover:scale-105"
                     />
                 </div>
             </div>
@@ -69,7 +142,7 @@
 
         <!-- 4. Star Rating -->
         <div class="mt-3 text-center">
-            <div class="flex items-center justify-center gap-1 text-[#f59e0b]" aria-label="4.9 out of 5 stars">
+            <div class="flex items-center justify-center gap-1 text-[#f59e0b] drop-shadow-[0_1px_2px_rgba(245,158,11,0.22)]" aria-label="4.9 out of 5 stars">
                 <!-- 5 Solid Stars -->
                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
                 <svg class="w-4 h-4 fill-current" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
@@ -88,17 +161,17 @@
                 href="https://t.me/+J8goOP2IaYw2NWY1" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                class="w-full flex items-center justify-center gap-2 rounded-[14px] py-[15px] px-6 text-white font-bold text-[16px] sm:text-[16.5px] tracking-[-0.01em] bg-gradient-to-b from-[#2563eb] to-[#1d4ed8] shadow-[0_8px_20px_rgba(37,99,235,0.35)] hover:brightness-105 active:scale-[0.99] transition-all duration-150"
+                class="cta-btn w-full flex items-center justify-center gap-2 rounded-[14px] py-[15px] px-6 text-white font-bold text-[16px] sm:text-[16.5px] tracking-[-0.01em] bg-gradient-to-b from-[#2563eb] to-[#1d4ed8] shadow-[0_8px_22px_rgba(37,99,235,0.36)] hover:shadow-[0_12px_26px_rgba(29,78,216,0.44)] hover:brightness-105 active:scale-[0.99] transition-all duration-150"
             >
                 <span>Join Free Telegram Channel</span>
-                <span aria-hidden="true">→</span>
+                <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
             </a>
         </div>
 
         <!-- 6. Three Stats Cards Row -->
         <div class="mt-5 grid grid-cols-3 gap-2.5 sm:gap-3">
             <!-- Card 1 -->
-            <div class="bg-[#f8fafc] border border-[#e2e8f0] rounded-[12px] py-3.5 px-2 text-center">
+            <div class="stat-card bg-[#f8fafc] border border-[#e2e8f0] rounded-[12px] py-3.5 px-2 text-center shadow-[0_2px_6px_rgba(15,23,42,0.02)]">
                 <div class="text-[19px] sm:text-[20px] font-extrabold text-[#2563eb] leading-tight">
                     50K+
                 </div>
@@ -107,7 +180,7 @@
                 </div>
             </div>
             <!-- Card 2 -->
-            <div class="bg-[#f8fafc] border border-[#e2e8f0] rounded-[12px] py-3.5 px-2 text-center">
+            <div class="stat-card bg-[#f8fafc] border border-[#e2e8f0] rounded-[12px] py-3.5 px-2 text-center shadow-[0_2px_6px_rgba(15,23,42,0.02)]">
                 <div class="text-[19px] sm:text-[20px] font-extrabold text-[#2563eb] leading-tight">
                     5+
                 </div>
@@ -116,7 +189,7 @@
                 </div>
             </div>
             <!-- Card 3 -->
-            <div class="bg-[#f8fafc] border border-[#e2e8f0] rounded-[12px] py-3.5 px-2 text-center">
+            <div class="stat-card bg-[#f8fafc] border border-[#e2e8f0] rounded-[12px] py-3.5 px-2 text-center shadow-[0_2px_6px_rgba(15,23,42,0.02)]">
                 <div class="text-[19px] sm:text-[20px] font-extrabold text-[#2563eb] leading-tight">
                     95%
                 </div>
@@ -139,7 +212,7 @@
             </p>
 
             <!-- Dashed Orange Box -->
-            <div class="mt-4 w-full bg-[#fff7ed] border-[1.5px] border-dashed border-[#fdba74] rounded-[10px] py-2.5 px-3.5 flex items-center justify-center gap-1.5">
+            <div class="mt-4 w-full bg-gradient-to-r from-[#fff7ed] via-[#ffedd5]/60 to-[#fff7ed] border-[1.5px] border-dashed border-[#fdba74] rounded-[10px] py-2.5 px-3.5 flex items-center justify-center gap-1.5 shadow-[inset_0_1px_2px_rgba(251,146,60,0.08)]">
                 <span class="text-[14px] leading-none" aria-hidden="true">🔥</span>
                 <span class="text-[#c2410c] font-bold text-[13.5px]">
                     Limited FREE Access Available
@@ -150,8 +223,8 @@
         <!-- 8. Three Feature List Cards (Continuation from second screenshot) -->
         <div class="mt-5 space-y-3">
             <!-- Feature 1 -->
-            <div class="bg-[#f8fafc] border border-[#f1f5f9] rounded-[12px] py-3 px-4 flex items-center gap-3.5">
-                <div class="w-9 h-9 rounded-[10px] bg-[#eff6ff] flex items-center justify-center shrink-0 text-[#2563eb]">
+            <div class="feature-card bg-[#f8fafc] border border-[#e2e8f0]/80 rounded-[12px] py-3 px-4 flex items-center gap-3.5 shadow-[0_1px_4px_rgba(15,23,42,0.02)]">
+                <div class="w-9 h-9 rounded-[10px] bg-[#eff6ff] border border-[#dbeafe] flex items-center justify-center shrink-0 text-[#2563eb]">
                     <!-- Line Chart Icon -->
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
                         <path d="M3 3v18h18"/>
@@ -164,8 +237,8 @@
             </div>
 
             <!-- Feature 2 -->
-            <div class="bg-[#f8fafc] border border-[#f1f5f9] rounded-[12px] py-3 px-4 flex items-center gap-3.5">
-                <div class="w-9 h-9 rounded-[10px] bg-[#eff6ff] flex items-center justify-center shrink-0 text-[#2563eb]">
+            <div class="feature-card bg-[#f8fafc] border border-[#e2e8f0]/80 rounded-[12px] py-3 px-4 flex items-center gap-3.5 shadow-[0_1px_4px_rgba(15,23,42,0.02)]">
+                <div class="w-9 h-9 rounded-[10px] bg-[#eff6ff] border border-[#dbeafe] flex items-center justify-center shrink-0 text-[#2563eb]">
                     <!-- Graduation Cap Icon -->
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M12 3L1 9l4 2.18v6L12 21l7-3.82v-6l2-1.09V17h2V9L12 3zm6.82 6L12 12.72 5.18 9 12 5.28 18.82 9zM17 15.99l-5 2.73-5-2.73v-3.72L12 15l5-2.73v3.72z"/>
@@ -177,8 +250,8 @@
             </div>
 
             <!-- Feature 3 -->
-            <div class="bg-[#f8fafc] border border-[#f1f5f9] rounded-[12px] py-3 px-4 flex items-center gap-3.5">
-                <div class="w-9 h-9 rounded-[10px] bg-[#eff6ff] flex items-center justify-center shrink-0 text-[#2563eb]">
+            <div class="feature-card bg-[#f8fafc] border border-[#e2e8f0]/80 rounded-[12px] py-3 px-4 flex items-center gap-3.5 shadow-[0_1px_4px_rgba(15,23,42,0.02)]">
+                <div class="w-9 h-9 rounded-[10px] bg-[#eff6ff] border border-[#dbeafe] flex items-center justify-center shrink-0 text-[#2563eb]">
                     <!-- Users/Group Icon -->
                     <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                         <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
@@ -196,10 +269,10 @@
                 href="https://t.me/+J8goOP2IaYw2NWY1" 
                 target="_blank" 
                 rel="noopener noreferrer"
-                class="w-full flex items-center justify-center gap-2 rounded-[14px] py-[15px] px-6 text-white font-bold text-[16px] sm:text-[16.5px] tracking-[-0.01em] bg-gradient-to-b from-[#2563eb] to-[#1d4ed8] shadow-[0_8px_20px_rgba(37,99,235,0.35)] hover:brightness-105 active:scale-[0.99] transition-all duration-150"
+                class="cta-btn w-full flex items-center justify-center gap-2 rounded-[14px] py-[15px] px-6 text-white font-bold text-[16px] sm:text-[16.5px] tracking-[-0.01em] bg-gradient-to-b from-[#2563eb] to-[#1d4ed8] shadow-[0_8px_22px_rgba(37,99,235,0.36)] hover:shadow-[0_12px_26px_rgba(29,78,216,0.44)] hover:brightness-105 active:scale-[0.99] transition-all duration-150"
             >
                 <span>Join Free Telegram Channel</span>
-                <span aria-hidden="true">→</span>
+                <span class="transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true">→</span>
             </a>
         </div>
 
